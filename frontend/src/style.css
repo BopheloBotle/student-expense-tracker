@@ -1,0 +1,407 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color: #3e2c2c;
+  background: linear-gradient(135deg, #fff1f4, #fdf2f8, #f8e8ee);
+  --page-pad: clamp(12px, 3vw, 22px);
+  --radius: 16px;
+  --touch: 44px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #e8a0aa;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 12px var(--page-pad);
+  border-bottom: 1px solid rgba(255, 192, 203, 0.3);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  color: #b76e79;
+  letter-spacing: 0.5px;
+}
+
+.nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+.navlink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: 8px 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #5c3a3a;
+  white-space: nowrap;
+}
+
+.navlink:hover {
+  background: rgba(248, 205, 213, 0.45);
+}
+
+.navlink.active {
+  background: #f8cdd5;
+  color: #8b3a4a;
+  font-weight: 600;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.user-email {
+  max-width: min(280px, 40vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.muted {
+  color: #a78b91;
+  font-size: 13px;
+}
+
+.main {
+  width: 100%;
+  max-width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 28px) var(--page-pad);
+  flex: 1;
+  animation: fadeIn 0.45s ease;
+}
+
+.auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--page-pad);
+}
+
+.auth-card {
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+
+.auth-card h2 {
+  margin: 0 0 6px;
+}
+
+.auth-lead {
+  margin: 0 0 16px;
+  color: #a78b91;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.auth-actions .btn {
+  width: 100%;
+  min-height: var(--touch);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 192, 203, 0.3);
+  border-radius: 20px;
+  padding: clamp(14px, 2.5vw, 18px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(183, 110, 121, 0.15);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(212, 138, 150, 0.3);
+  }
+
+  .table tr:hover {
+    background: #fff5f7;
+  }
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: min(220px, 100%);
+  flex: 1 1 180px;
+}
+
+.field--full {
+  width: 100%;
+  flex: 1 1 100%;
+}
+
+.label {
+  font-size: 12px;
+  color: #a78b91;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #f1cbd3;
+  border-radius: 14px;
+  padding: 12px;
+  min-height: var(--touch);
+  background: #fffafa;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #d48a96;
+  box-shadow: 0 0 0 4px rgba(212, 138, 150, 0.2);
+}
+
+.btn {
+  border: 1px solid #f1cbd3;
+  background: #fffafa;
+  padding: 10px 14px;
+  min-height: var(--touch);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #d48a96, #e8a0aa);
+  border: none;
+  color: white;
+}
+
+.btn.danger {
+  background: #ffe4e6;
+  border-color: #f8cdd5;
+  color: #9f2f3f;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-wrap--wide .table {
+  min-width: 520px;
+}
+
+.table th {
+  background: #fff0f3;
+  color: #8b3a4a;
+  font-weight: 600;
+}
+
+.table th,
+.table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #f1cbd3;
+  text-align: left;
+  font-size: 14px;
+}
+
+.chart-box {
+  width: 100%;
+  min-height: 220px;
+  height: min(42vh, 380px);
+}
+
+.error {
+  margin-top: 10px;
+  color: #b23a48;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.loading-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  color: #a78b91;
+  padding: var(--page-pad);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Phones */
+@media (max-width: 720px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .brand {
+    text-align: center;
+  }
+
+  .nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .navlink {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .user-email {
+    max-width: 60%;
+  }
+
+  .card {
+    border-radius: 16px;
+  }
+
+  .field {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .table-wrap--wide .table {
+    min-width: 460px;
+  }
+
+  .chart-box {
+    height: 260px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .navlink {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+
+  .btn {
+    padding: 10px 12px;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1100px) {
+  .main {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+}

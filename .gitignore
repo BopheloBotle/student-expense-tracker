@@ -1,0 +1,24 @@
+# Java
+/backend/target/
+*.log
+*.class
+
+# Node
+/frontend/node_modules/
+/frontend/dist/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+frontend/.env.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
